@@ -1792,6 +1792,40 @@ Clark从业务角度补充了这种变化带来的影响。以前公司有“fea
   // ---- Demo ask answer ----
   const MOCK_ASK_ANSWER = "长期主义不是\"忍很久\",而是\"愿意接受短期内不被验证的反馈延迟\"。\n\n短期主义和长期主义最大的区别不在时间尺度上,而在**反馈信号的纯度**——短期主义读的是噪声为主的信号(本月增长率、本季订单),长期主义读的是穿越周期才显形的信号(用户留存的厚度、品牌的复利、判断力的精进)。所以长期主义在外人看起来常常像\"动作变慢了\",其实是把决策的输入端从\"高频高噪\"换成了\"低频高纯\"。[episode#101]\n\n但长期主义有它自己的失败模式——容易变成**对结果的逃避**。\"我们在做难而正确的事,所以现在没有结果是正常的\"——这句话被滥用得很厉害,本质上是把\"长期\"当成了延迟问责的工具。真正的长期主义里,**短期的小信号是被严格要求的**,只是这些小信号的内容不一样:不是\"这个月的收入\",而是\"用户对核心问题的描述越来越准确\"\"我们对场景的拆分越来越细\"。如果连这些都没有,那不是长期,那是停滞。[episode#102]\n\n所以一个可操作的检查:**你能不能说出\"这一个月里,关于核心问题,你比一个月前知道了什么\"**——这是 Faye 自己一直在用的私人 KPI。如果说不出,长期主义就是借口。[note#43]\n\n延伸思考:技术红利窗口里(比如现在的 AI),长期主义的难度会被人为放大——因为短期窗口本身就是真的,你看到很多公司确实在 6 个月内做到了 3 年的事。这时候,长期主义不是\"无视窗口\",是**对哪些事情真的能被压缩、哪些不能,做出更精细的判断**。";
 
+  // ---- Skills (3 demo prompt templates,简化版,不暴露 Faye 真 prompt) ----
+  const MOCK_SKILLS = [
+    {
+      id: 1,
+      name: '播客三模块提炼',
+      category: 'podcast',
+      description: '播客逐字稿专用: TL;DR + 反共识金句 + 核心观点 + 名词词典',
+      prompt_template: '[demo · 演示版隐去真实 prompt]\n按四模块输出:\n## TL;DR\n核心观点 + 阐述逻辑 + 叙述脉络\n## 模块A: 反共识金句 (3-5 条嘉宾原话)\n## 模块B: 分章节核心观点\n## 专业名词词典\n\n---\n播客: {{podcast_name}}\n标题: {{title}}\n逐字稿: {{transcript}}',
+      variables: '["podcast_name","title","transcript"]',
+      created_at: '2026-04-12 10:00:00',
+      updated_at: '2026-05-20 14:00:00'
+    },
+    {
+      id: 2,
+      name: '高密度对谈逻辑梳理',
+      category: 'transcript',
+      description: '会议录音 / 访谈 / 讨论的逻辑结构化',
+      prompt_template: '[demo · 演示版隐去真实 prompt]\n## TL;DR\n## 第一层: 底层知识体系\n## 第二层: 逻辑梳理版\n## 第三层: 总结\n## 专业名词词典\n\n---\n标题: {{title}}\n内容: {{content}}',
+      variables: '["title","content"]',
+      created_at: '2026-04-15 09:30:00',
+      updated_at: '2026-05-18 11:20:00'
+    },
+    {
+      id: 3,
+      name: '结构化笔记 · 概念提取',
+      category: 'article',
+      description: '文章 / 网页 / 文档已成文内容,只输出名词词典',
+      prompt_template: '[demo · 演示版隐去真实 prompt]\n## TL;DR\n## 专业名词词典\n\n---\n标题: {{title}}\n内容: {{content}}',
+      variables: '["title","content"]',
+      created_at: '2026-04-20 16:10:00',
+      updated_at: '2026-05-15 18:45:00'
+    }
+  ];
+
   // ============ MOCK_RESPONSES MAP ============
   const MOCK_RESPONSES = {
     '/api/auth/me': { ok: true, user: MOCK_USER },
